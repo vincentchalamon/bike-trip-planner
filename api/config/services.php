@@ -19,6 +19,7 @@ use App\State\Mcp\McpDeserializeProvider;
 use App\State\PreconditionProcessor;
 use App\State\TripLockProcessor;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpClient\NoPrivateNetworkHttpClient;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
@@ -227,6 +228,13 @@ return static function (ContainerConfigurator $containerConfigurator): void {
     // no longer resolves on its own. It points at the decorated service id, which is the
     // decorator itself.
     $services->alias(ComputationTrackerInterface::class, ComputationTracker::class);
+
+    // Symfony 8.2 deprecates this alias in favour of the Contracts interface, but
+    // league/oauth2-server-bundle 2.0 still wires three services through it, and the
+    // deprecation fails the suite (failOnDeprecation). An app alias wins over the
+    // framework's, so this one is redeclared without the deprecation. Drop it once the
+    // bundle references Symfony\Contracts\EventDispatcher\EventDispatcherInterface.
+    $services->alias(EventDispatcherInterface::class, 'event_dispatcher');
 
     if ('test' === $containerConfigurator->env()) {
         $services->alias(TripUpdatePublisherInterface::class, NullTripUpdatePublisher::class);

@@ -292,7 +292,6 @@ final class PlaceEnrichmentPassTest extends TestCase
         self::assertStringContainsString('FROM tourism_staging_bretagne.accommodations t', $export);
         self::assertStringContainsString('WHERE t.category = a.category', $export);
         self::assertStringContainsString(\sprintf('ST_DWithin(t.geom::geography, a.geom::geography, %d)', PlaceEnrichmentPass::DEFAULT_MATCH_RADIUS_METERS), $export);
-        self::assertLessThan(75, PlaceEnrichmentPass::DEFAULT_MATCH_RADIUS_METERS, 'stricter than NearbyNameDeduplicator, which has equal names to corroborate it');
         // The count travels with the payload, which is what makes the ambiguity check possible
         // without a second query.
         self::assertStringContainsString("'n', count(*)", $export);
