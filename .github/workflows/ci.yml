@@ -103,7 +103,7 @@ jobs:
       (needs.changes.outputs.api == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     services:
       database:
@@ -185,7 +185,7 @@ jobs:
       (needs.changes.outputs.provisioner == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     services:
       database:
@@ -250,7 +250,7 @@ jobs:
       (needs.changes.outputs.api == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -285,7 +285,7 @@ jobs:
       (needs.changes.outputs.api == 'true' || needs.changes.outputs.pwa == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -479,7 +479,7 @@ jobs:
       (needs.changes.outputs.api == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -498,7 +498,7 @@ jobs:
       (needs.changes.outputs.provisioner == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -517,7 +517,7 @@ jobs:
       (needs.changes.outputs.api == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -563,7 +563,7 @@ jobs:
       (needs.changes.outputs.provisioner == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -595,7 +595,7 @@ jobs:
       (needs.changes.outputs.api == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -627,7 +627,7 @@ jobs:
       (needs.changes.outputs.provisioner == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
