@@ -78,7 +78,7 @@ journalctl -u btp-backup.service -n 100
 The VM only holds the age **public** recipient, by design (ADR-062), so the test runs where the
 private key is: the operator workstation. `scripts/backup-restore-test.sh` fetches the newest
 daily dump (or the object you name), decrypts it straight into `pg_restore` inside a throwaway
-`postgis/postgis:18-3.6-alpine` container on tmpfs, and checks that the `user` table holds at
+`postgis/postgis:18-3.7-alpine` container on tmpfs, and checks that the `user` table holds at
 least `MIN_USERS` rows (default 1). No plaintext dump touches the disk, and the container is
 removed on exit.
 

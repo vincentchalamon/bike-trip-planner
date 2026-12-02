@@ -14,14 +14,14 @@
 #   AGE_IDENTITY        required, path to the age private key file
 #   BACKUP_REMOTE       rclone remote + bucket, default b2:btp-backups
 #   RCLONE_CONFIG       optional, a read-only key is enough
-#   PG_IMAGE            default postgis/postgis:18-3.6-alpine (PG-app's image)
+#   PG_IMAGE            default postgis/postgis:18-3.7-alpine (PG-app's image)
 #   MIN_USERS           minimum rows expected in "user", default 1
 #   HEARTBEAT_URL       optional, pinged (GET) after a successful test
 set -euo pipefail
 
 : "${AGE_IDENTITY:?AGE_IDENTITY must point at the age private key file}"
 remote="${BACKUP_REMOTE:-b2:btp-backups}"
-image="${PG_IMAGE:-postgis/postgis:18-3.6-alpine}"
+image="${PG_IMAGE:-postgis/postgis:18-3.7-alpine}"
 min_users="${MIN_USERS:-1}"
 object="${1:-}"
 
