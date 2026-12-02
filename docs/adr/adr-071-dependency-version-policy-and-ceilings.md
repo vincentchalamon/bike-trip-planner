@@ -46,8 +46,6 @@ condition, not on a hunch.
 | `eslint ^9` | `eslint-plugin-react`, pulled in by `eslint-config-next`, calls `context.getFilename()`, removed in ESLint 10 (`TypeError: contextOrFilename.getFilename is not a function`). The peer ranges permit ESLint 10 — they are wrong. | eslint-plugin-react ships an ESLint 10-compatible release |
 | `react ~19.3.1` (whole workspace) | Expo SDK 58 pins React 19.3 and the mobile render tests run on `react-test-renderer`, which must match React exactly (jest-expo 58 no longer ships it, so `mobile` declares it). Hoisting makes this workspace-wide, not per-package. | Expo SDK 59 |
 | Expo SDK 58 / React Native 0.88 | SDK 59 is not released | SDK 59 is released |
-| `symfony/mcp-bundle ^0.14` | 0.15 requires `mcp/sdk ^0.9`, `api-platform/mcp` 5.0.5 requires `mcp/sdk ^0.8` | `api-platform/mcp` allows `mcp/sdk ^0.9` |
-| Symfony `8.1.*` | Nothing — 8.1 is the current stable | 8.2 is released |
 
 Note the shape of three of these: **the constraint that bites is not the one you declare.**
 `~19.3.1` on React and `~6.0` on TypeScript exist because of how npm arranges the workspace,
@@ -97,3 +95,25 @@ usually stale, not protective.
   401 retry, encoding), to be validated on a device.
 - Sentry 11 replaces `sendDefaultPii` with `dataCollection`, whose defaults all collect; the
   strict posture of ADR-031 is restated field by field (`pwa/src/lib/sentry-scrub.ts`).
+
+## Addendum (2026-12-02): upgrade pass
+
+- Symfony 8.2 in both PHP projects. `symfony/security-bundle` 8.2 now requires
+  `symfony/security-csrf`, whose recipe turns stateless CSRF on for form login, logout and
+  switch_user; none of these exist in a Bearer-only, session-less API, so
+  `config/packages/csrf_protection.php` keeps it off explicitly.
+- `symfony/mcp-bundle` 0.15: `api-platform/mcp` 5.0.9 accepts `mcp/sdk ^0.9`. Lifting this
+  ceiling was also a security fix: `mcp/sdk` 0.8 carries PKSA-s52d-n7sx-trsg (OAuth middleware
+  endpoints bypass request body limits), and Composer now refuses to resolve it.
+- Symfony 8.2 deprecates the `Symfony\Component\EventDispatcher\EventDispatcherInterface`
+  alias, which `league/oauth2-server-bundle` 2.0 (latest, and still on its 2.x branch) wires
+  three services through; `config/services.php` redeclares it without the deprecation so
+  `failOnDeprecation` holds. Drop it once the bundle moves to the Contracts interface.
+- DoctrineBundle 3.4 deprecates the mapping `alias` option (ORM 3 has no namespace aliases);
+  removed from `doctrine.php`.
+- Rector 2.9 removed `SetList::INSTANCEOF`; it is dropped from both `rector.php`.
+- Still held, unchanged: TypeScript 7 (`openapi-typescript` peer `^5.x`, `typescript-eslint`
+  `<6.1.0`), ESLint 10 (`eslint-plugin-react` 7.37.5 still peers `^9.7`), React 19.3 and
+  Expo SDK 58 (SDK 59 is only on the `canary` tag).
+- `tecnativa/docker-socket-proxy` stopped publishing version tags in v0.6.0; it is pinned on
+  the `3.4` (HAProxy line) tag by digest.

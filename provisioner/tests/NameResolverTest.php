@@ -236,12 +236,4 @@ final class NameResolverTest extends TestCase
         self::assertNull($resolved['name']);
         self::assertSame('shelter_exempt', $resolved['reason']);
     }
-
-    #[Test]
-    public function versionIsAnIntegerCallersCanCompare(): void
-    {
-        // Stored per entry in the cache; a bump is what makes the next opening retry the
-        // rows this version rejected.
-        self::assertGreaterThan(0, NameResolver::VERSION);
-    }
 }

@@ -138,6 +138,7 @@ final class EventScrubberTest extends TestCase
 
         $options = [];
         foreach ($container->getExtensionConfig('sentry') as $config) {
+            self::assertIsArray($config);
             $options = [...$options, ...(array) ($config['options'] ?? [])];
         }
 

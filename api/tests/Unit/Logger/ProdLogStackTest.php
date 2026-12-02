@@ -88,6 +88,7 @@ final class ProdLogStackTest extends TestCase
 
         $console = null;
         foreach ($container->getExtensionConfig('monolog') as $config) {
+            self::assertIsArray($config);
             $console = ((array) ($config['handlers'] ?? []))['console'] ?? $console;
         }
 
@@ -105,6 +106,7 @@ final class ProdLogStackTest extends TestCase
 
         $streams = 0;
         foreach ($container->getExtensionConfig('monolog') as $config) {
+            self::assertIsArray($config);
             foreach ((array) ($config['handlers'] ?? []) as $name => $handler) {
                 self::assertIsArray($handler);
                 if ('stream' !== ($handler['type'] ?? null)) {

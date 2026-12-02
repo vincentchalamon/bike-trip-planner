@@ -24,7 +24,7 @@ jest.mock('../../hooks/use-trip-mutations', () => ({
 import { ConfigSheet } from './ConfigSheet';
 
 const t = (key: string, opts?: Record<string, unknown>) =>
-  (i18n.t as (k: string, o?: Record<string, unknown>) => string)(key, opts);
+  (i18n.t as unknown as (k: string, o?: Record<string, unknown>) => string)(key, opts);
 
 function render(element: ReactElement): any {
   let out: any;

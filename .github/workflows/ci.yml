@@ -103,7 +103,7 @@ jobs:
       (needs.changes.outputs.api == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     services:
       database:
@@ -111,7 +111,7 @@ jobs:
         # CREATE EXTENSION postgis migration (ADR-040) runs here too — the test
         # DB engine must match the app's PostGIS-enabled Postgres. The init
         # script also enables postgis on POSTGRES_DB and template1.
-        image: postgis/postgis:18-3.6-alpine
+        image: postgis/postgis:18-3.7-alpine
         env:
           POSTGRES_USER: app
           POSTGRES_PASSWORD: "!ChangeMe!"
@@ -185,11 +185,11 @@ jobs:
       (needs.changes.outputs.provisioner == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     services:
       database:
-        image: postgis/postgis:18-3.6-alpine
+        image: postgis/postgis:18-3.7-alpine
         env:
           POSTGRES_USER: app
           POSTGRES_PASSWORD: "!ChangeMe!"
@@ -250,7 +250,7 @@ jobs:
       (needs.changes.outputs.api == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -285,7 +285,7 @@ jobs:
       (needs.changes.outputs.api == 'true' || needs.changes.outputs.pwa == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -327,7 +327,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
           cache: npm
@@ -394,7 +394,7 @@ jobs:
           echo "$EXTRA_ARGS" >> $GITHUB_ENV
           echo "EOF" >> $GITHUB_ENV
       - name: Run PHP CS Fixer
-        uses: docker://oskarstark/php-cs-fixer-ga@sha256:19d756483ff75ceb4973e25bfc08e46541ca942aef89aa6b29e0db97ced7f342
+        uses: docker://oskarstark/php-cs-fixer-ga@sha256:30b68128786ec1bf00011e7d29a88bfa5d538e186c6c60ee32d04963fcaabe11
         with:
           args: --config=api/.php-cs-fixer.dist.php -v --dry-run --stop-on-violation --using-cache=no ${{ env.PHPCS_EXTRA_ARGS }}"
 
@@ -429,7 +429,7 @@ jobs:
           echo "$EXTRA_ARGS" >> $GITHUB_ENV
           echo "EOF" >> $GITHUB_ENV
       - name: Run PHP CS Fixer
-        uses: docker://oskarstark/php-cs-fixer-ga@sha256:19d756483ff75ceb4973e25bfc08e46541ca942aef89aa6b29e0db97ced7f342
+        uses: docker://oskarstark/php-cs-fixer-ga@sha256:30b68128786ec1bf00011e7d29a88bfa5d538e186c6c60ee32d04963fcaabe11
         with:
           args: --config=provisioner/.php-cs-fixer.dist.php -v --dry-run --stop-on-violation --using-cache=no ${{ env.PHPCS_EXTRA_ARGS }}"
 
@@ -441,7 +441,7 @@ jobs:
       (needs.changes.outputs.docs == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: davidanson/markdownlint-cli2:v0.24.0
+      image: davidanson/markdownlint-cli2:v0.24.2
       options: --user root
     steps:
       - name: Checkout
@@ -460,7 +460,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
       # Internal links/anchors only (deterministic, no network). The script uses
@@ -479,7 +479,7 @@ jobs:
       (needs.changes.outputs.api == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -498,7 +498,7 @@ jobs:
       (needs.changes.outputs.provisioner == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -517,7 +517,7 @@ jobs:
       (needs.changes.outputs.api == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -563,7 +563,7 @@ jobs:
       (needs.changes.outputs.provisioner == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -595,7 +595,7 @@ jobs:
       (needs.changes.outputs.api == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -627,7 +627,7 @@ jobs:
       (needs.changes.outputs.provisioner == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: docker.io/esoledad/php:8.5@sha256:6829faec15351e133bdaf558d16e8c168d479e759ebbc885d391147d848e0bc2
+      image: docker.io/esoledad/php:8.5.13-65776e6@sha256:9b0de89197c514af95db4fd1f99ea34b2bfe6af63e3b34d0e79a35d257c6bd2e
       options: --user root
     steps:
       - name: Checkout
@@ -757,7 +757,7 @@ jobs:
           docker run --network host
           -w /app -v .:/app
           --rm --ipc=host -e CI -e E2E_JWT
-          mcr.microsoft.com/playwright:v1.64.1-noble
+          mcr.microsoft.com/playwright:v1.65.2-noble
           /bin/sh -c 'npm ci; cd pwa && npx playwright test'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
@@ -841,7 +841,7 @@ jobs:
           docker run --network host
           -w /app -v .:/app
           --rm --ipc=host
-          mcr.microsoft.com/playwright:v1.64.1-noble
+          mcr.microsoft.com/playwright:v1.65.2-noble
           /bin/sh -c 'npm ci; cd pwa && npx bddgen --config playwright.bdd.config.ts'
       - name: Mint a JWT for the shared-trip seed
         # The /s/{code} page fetches the share server-side, out of page.route()'s
@@ -864,7 +864,7 @@ jobs:
           docker run --network host
           -w /app -v .:/app
           --rm --ipc=host -e CI -e E2E_JWT
-          mcr.microsoft.com/playwright:v1.64.1-noble
+          mcr.microsoft.com/playwright:v1.65.2-noble
           /bin/sh -c 'cd pwa && npx playwright test --config playwright.bdd.config.ts'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -891,7 +891,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
           cache: npm
@@ -914,7 +914,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
           cache: npm
@@ -940,7 +940,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
           cache: npm
@@ -961,7 +961,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
           cache: npm
@@ -989,7 +989,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
           cache: npm
@@ -1010,7 +1010,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
           cache: npm

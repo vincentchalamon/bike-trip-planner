@@ -14,7 +14,7 @@ Start with [Getting Started](getting-started.md).
 
 <!-- markdownlint-disable MD040 -->
 ```
-Web (Next.js 16) / Mobile (Expo)      PHP backend (API Platform 5 on Symfony 8.1)
+Web (Next.js 16) / Mobile (Expo)      PHP backend (API Platform 5 on Symfony 8.2)
   @btp/core: shared types + SSE         REST API + MCP server (OAuth 2.1)
   reducers                              GPX parsing + pacing engine
   Zustand + Immer (in-memory)           Valhalla routing + PostGIS reference data
