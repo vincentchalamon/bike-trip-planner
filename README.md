@@ -13,7 +13,7 @@
   <a href="https://github.com/vincentchalamon/bike-trip-planner/actions/workflows/ci.yml"><img src="https://github.com/vincentchalamon/bike-trip-planner/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
   <a href="https://github.com/vincentchalamon/bike-trip-planner/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="License" /></a>
   <img src="https://img.shields.io/badge/PHP-8.5-777BB4?logo=php&logoColor=white" alt="PHP 8.5" />
-  <img src="https://img.shields.io/badge/Symfony-8.1-000000?logo=symfony&logoColor=white" alt="Symfony 8.1" />
+  <img src="https://img.shields.io/badge/Symfony-8.2-000000?logo=symfony&logoColor=white" alt="Symfony 8.2" />
   <img src="https://img.shields.io/badge/Next.js-16-000000?logo=next.js&logoColor=white" alt="Next.js 16" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
@@ -38,7 +38,7 @@
 ## Overview
 
 Bike Trip Planner is a bikepacking trip planner with a decoupled architecture: a PHP
-backend (API Platform 5 on Symfony 8.1) computes trips through async workers, and two
+backend (API Platform 5 on Symfony 8.2) computes trips through async workers, and two
 clients, a Next.js 16 web app and an Expo native mobile app, manage presentation and state.
 
 It imports a route from Komoot, Strava, RideWithGPS or a GPX upload, then builds a

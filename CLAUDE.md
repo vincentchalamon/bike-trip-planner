@@ -6,9 +6,9 @@ Bike Trip Planner — a bikepacking trip planner. Decoupled architecture: PHP ba
 
 ## Tech Stack
 
-- **Backend:** PHP 8.5, API Platform 5.0, Symfony 8.1, Doctrine ORM 3, PostgreSQL 18, Caddy (Docker)
+- **Backend:** PHP 8.5, API Platform 5.0, Symfony 8.2, Doctrine ORM 3, PostgreSQL 18, Caddy (Docker)
 - **Frontend:** Next.js 16 (App Router), React 19, TypeScript (strict), Zustand + Immer, Tailwind CSS
-- **Testing:** PHPUnit 13 (`api/` and `provisioner/`), Playwright 1.64 (E2E)
+- **Testing:** PHPUnit 13 (`api/` and `provisioner/`), Playwright 1.65 (E2E)
 - **Quality:** PHPStan Level 9, PHP-CS-Fixer (PSR-12/Symfony), ESLint, Prettier
 
 ## Common Commands
