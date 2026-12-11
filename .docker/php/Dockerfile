@@ -8,7 +8,7 @@
 # dunglas/mercure/caddy v1.1.x (Mercure protocol 1.0), so the custom xcaddy build that
 # pinned mercure v1.0.0 and Caddy v2.11.4 (caddyserver/caddy#8101, fixed in v2.11.7)
 # is gone.
-FROM docker.io/dunglas/frankenphp:1-php8.5@sha256:b8e0919047838ea32771ef573d74df9a9128de1e908a999366e26c11bc6e7ba4 AS frankenphp_upstream
+FROM docker.io/dunglas/frankenphp:1-php8.5@sha256:5d79780df5aabf790f6812481b2515a209a5a9a16d6a9515b7e727f3a1dc30f7 AS frankenphp_upstream
 
 
 # The different stages of this Dockerfile are meant to be built into separate images
