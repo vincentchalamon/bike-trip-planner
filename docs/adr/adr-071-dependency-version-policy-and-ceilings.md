@@ -117,3 +117,21 @@ usually stale, not protective.
   Expo SDK 58 (SDK 59 is only on the `canary` tag).
 - `tecnativa/docker-socket-proxy` stopped publishing version tags in v0.6.0; it is pinned on
   the `3.4` (HAProxy line) tag by digest.
+
+## Addendum (2026-12-23): upgrade pass
+
+- API Platform 5.1 answers a client error raised while running an MCP tool with a tool result
+  flagged `isError` (`result.content[0].text`), where 5.0 sent a JSON-RPC error. The messages
+  are unchanged and server errors stay generic. See `docs/mcp-tools.md`.
+- `roave/security-advisories` is held at its locked revision in both PHP projects: newer ones
+  conflict with PHP below 8.5.14, and the `esoledad/php` CI image has no build past 8.5.13.
+  Update every other package by name until the CI runs on 8.5.14.
+- `redis` is pinned to 6.4.0 in the PHP image: unpinned, `install-php-extensions` 2.13.4 fails
+  to build it (mlocati/docker-php-extension-installer#1414). Lift once that is fixed.
+- The `dev` stage of the provisioner image is back on PHP 8.5: it could not be built on 8.6,
+  which no longer ships `pecl`, and neither Xdebug 3.5.3 nor PCOV 1.0.12 supports 8.6. Prod
+  stays on 8.6. Lift when Xdebug supports PHP 8.6.
+- npm overrides on `plist` and `css-select`: `simple-plist` and `react-native-svg` still ask
+  for lines with high advisories (GHSA-rwwr-mcmf-whxp, GHSA-42h4-gpjh-8xhf).
+- Still held, unchanged: TypeScript 7, ESLint 10, React 19.3 and Expo SDK 58 (SDK 59 is only on
+  the `next` tag, so React Native stays on 0.88).
