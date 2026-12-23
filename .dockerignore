@@ -28,6 +28,11 @@ api/public/bundles/
 api/tests/
 api/var/
 api/vendor/
+api/vendor-bin/
+api/phpstan.dist.neon
+api/phpunit.dist.xml
+api/rector.php
+api/redocly.yaml
 api/.editorconfig
 api/.env.*.local
 api/.env.local
@@ -35,6 +40,11 @@ api/.env.local.php
 api/.env.test
 api/config/jwt/*.pem
 Makefile
+provisioner/tests/
+provisioner/vendor/
+provisioner/vendor-bin/
+provisioner/phpstan.dist.neon
+provisioner/rector.php
 pwa/.next/
 pwa/node_modules/
 pwa/playwright-report/

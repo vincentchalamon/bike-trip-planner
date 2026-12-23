@@ -129,6 +129,9 @@ usually stale, not protective.
   PR changing one is tested with its own build. CI and local stacks now share PHP, extensions
   and ini. The tools only that image carried are gone: Redocly runs from its official image and
   `composer audit` replaces `symfony check:security`.
+- Development tools stay out of the prod images. Composer and git moved from the shared PHP
+  base stage to the `dev` stage and to a builder stage that prod only copies `/app` from;
+  `.dockerignore` now drops the provisioner's local `vendor/`, its tests and the QA configs.
 - `redis` is pinned to 6.4.0 in the PHP image: unpinned, `install-php-extensions` 2.13.4 fails
   to build it (mlocati/docker-php-extension-installer#1414). Lift once that is fixed.
 - The `dev` stage of the provisioner image is back on PHP 8.5: it could not be built on 8.6,
