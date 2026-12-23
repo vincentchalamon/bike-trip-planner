@@ -113,6 +113,10 @@ What protects production is therefore GitHub configuration, not the workflow:
 The `-preview` packages are created by the first PR build and are private by default: make them
 public (or log the `preview-deploy` user in to GHCR) so the VM can pull them.
 
+`bike-trip-planner-postgis` (app and reference databases) is published by `postgis-image.yml`,
+from `main` only. It has to exist and be pullable before the Ansible playbook runs: check its
+visibility after the first run.
+
 ## Configure the runtime environment
 
 The repository versions a root `.env` holding the development defaults. Production never reads it:

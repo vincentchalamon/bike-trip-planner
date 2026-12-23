@@ -14,14 +14,14 @@
 #   AGE_IDENTITY        required, path to the age private key file
 #   BACKUP_REMOTE       rclone remote + bucket, default b2:btp-backups
 #   RCLONE_CONFIG       optional, a read-only key is enough
-#   PG_IMAGE            default postgis/postgis:19-3.7-alpine (PG-app's image)
+#   PG_IMAGE            default ghcr.io/vincentchalamon/bike-trip-planner-postgis:19-3.7 (PG-app's image)
 #   MIN_USERS           minimum rows expected in "user", default 1
 #   HEARTBEAT_URL       optional, pinged (GET) after a successful test
 set -euo pipefail
 
 : "${AGE_IDENTITY:?AGE_IDENTITY must point at the age private key file}"
 remote="${BACKUP_REMOTE:-b2:btp-backups}"
-image="${PG_IMAGE:-postgis/postgis:19-3.7-alpine}"
+image="${PG_IMAGE:-ghcr.io/vincentchalamon/bike-trip-planner-postgis:19-3.7}"
 min_users="${MIN_USERS:-1}"
 object="${1:-}"
 
@@ -58,8 +58,7 @@ for _ in $(seq 1 60); do
 done
 [ "$ready" = 1 ] || { echo "restore-test: throwaway postgres did not start" >&2; exit 1; }
 
-# From template0: the image's init scripts install PostGIS (and its tiger /
-# topology schemas) into template1, which the dump would then collide with.
+# From template0, so that nothing an image adds to template1 collides with the dump.
 docker exec "$container" createdb -U postgres -T template0 restore
 
 # Decrypt straight into pg_restore: a dump age cannot open, or that pg_restore

@@ -15,8 +15,8 @@
 --      via psql before the first import so the osm/tourism live tables exist.
 --
 -- PostGIS is REQUIRED here (public.geometry columns + ST_* queries); the PG-app
--- database needs no PostGIS. Provision the shared reference DB from a
--- postgis/postgis image (Ansible, later PR).
+-- database needs no PostGIS. The shared reference DB runs on our own
+-- PostGIS image (.docker/postgis).
 
 CREATE SCHEMA IF NOT EXISTS osm;
 CREATE SCHEMA IF NOT EXISTS provisioner;

@@ -142,6 +142,10 @@ usually stale, not protective.
 - PostgreSQL 19 for the app, the reference database, CI and the backup restore test, with no
   data migration since nothing is deployed. The data directory is per major version, so an
   existing local volume is left alone and the new cluster starts empty.
+- PostGIS comes from our own `.docker/postgis` image instead of `postgis/postgis`, which only
+  publishes amd64 while the production VM is arm64. It is Debian based, since PGDG packages
+  PostGIS for both architectures, and uses PostgreSQL's builtin `C.UTF-8` collation, so a
+  glibc upgrade cannot corrupt text indexes. `postgis-image.yml` publishes it from `main`.
 - Valhalla 3.9.3, from `ghcr.io/valhalla/valhalla-scripted`: the gis-ops image stops at 3.5.1.
   It runs as root and enables `use_default_speeds_config` by default, which re-runs a build
   stage when the file is missing; it is off here, the serving container must never build
