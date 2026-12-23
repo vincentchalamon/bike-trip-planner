@@ -27,17 +27,12 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
 	acl \
 	file \
 	gettext \
-	git \
 	procps \
 	zip \
 	&& rm -rf /var/lib/apt/lists/*
 
-# https://getcomposer.org/doc/03-cli.md#composer-allow-superuser
-ENV COMPOSER_ALLOW_SUPERUSER=1
-
 RUN set -eux; \
 	install-php-extensions \
-		@composer \
 		apcu \
 		bcmath \
 		intl \
@@ -66,24 +61,60 @@ ENTRYPOINT ["docker-entrypoint"]
 HEALTHCHECK NONE
 CMD [ "frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile" ]
 
-# Dev FrankenPHP image
+# Dev FrankenPHP image: development tools belong here, never in frankenphp_base, which
+# prod is built from.
 FROM frankenphp_base AS frankenphp_dev
+
+# https://getcomposer.org/doc/03-cli.md#composer-allow-superuser
+ENV COMPOSER_ALLOW_SUPERUSER=1
 
 ENV APP_ENV=dev
 ENV XDEBUG_MODE=off
 ENV FRANKENPHP_WORKER_CONFIG=watch
 VOLUME /app/var/
 
+# hadolint ignore=DL3008
+RUN apt-get update && apt-get install --no-install-recommends -y git \
+	&& rm -rf /var/lib/apt/lists/*
+
 RUN mv "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
 
 RUN set -eux; \
 	install-php-extensions \
+		@composer \
 		xdebug \
 	;
 
 COPY --link .docker/php/conf.d/20-app.dev.ini $PHP_INI_DIR/conf.d/zz-app.dev.ini
 
 CMD [ "frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile", "--watch" ]
+
+# Builds the prod application, so that Composer stays out of the prod image
+FROM frankenphp_base AS frankenphp_prod_builder
+
+ENV APP_ENV=prod
+ENV COMPOSER_ALLOW_SUPERUSER=1
+
+RUN install-php-extensions @composer \
+	&& mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+
+COPY --link .docker/php/conf.d/20-app.prod.ini $PHP_INI_DIR/conf.d/zz-app.prod.ini
+
+# prevent the reinstallation of vendors at every changes in the source code
+COPY --link api/composer.* api/symfony.* ./
+RUN set -eux; \
+	composer install --no-cache --prefer-dist --no-dev --no-autoloader --no-scripts --no-progress
+
+# copy sources
+COPY --link api/. ./
+RUN rm -Rf .docker/php/
+
+RUN set -eux; \
+	mkdir -p var/cache var/log; \
+	composer dump-autoload --classmap-authoritative --no-dev; \
+	composer dump-env prod; \
+	composer run-script --no-dev post-install-cmd; \
+	chmod +x bin/console; sync
 
 # Prod FrankenPHP image
 FROM frankenphp_base AS frankenphp_prod
@@ -100,18 +131,4 @@ COPY --link --chmod=755 .docker/php/entrypoint.sh /usr/local/bin/entrypoint.sh
 ENTRYPOINT ["entrypoint.sh"]
 CMD [ "frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile" ]
 
-# prevent the reinstallation of vendors at every changes in the source code
-COPY --link api/composer.* api/symfony.* ./
-RUN set -eux; \
-	composer install --no-cache --prefer-dist --no-dev --no-autoloader --no-scripts --no-progress
-
-# copy sources
-COPY --link api/. ./
-RUN rm -Rf .docker/php/
-
-RUN set -eux; \
-	mkdir -p var/cache var/log; \
-	composer dump-autoload --classmap-authoritative --no-dev; \
-	composer dump-env prod; \
-	composer run-script --no-dev post-install-cmd; \
-	chmod +x bin/console; sync; \
+COPY --from=frankenphp_prod_builder --link /app/. ./

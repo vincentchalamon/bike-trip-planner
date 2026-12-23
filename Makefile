@@ -148,13 +148,14 @@ test-php: ## Run PHPUnit tests
 phpunit: test-php ## Alias for "test-php"
 
 openapi-lint: ## Run OpenAPI lint
-	@docker compose run --rm --no-deps php bin/console api:openapi:export --yaml | docker compose exec -T php redocly lint /dev/stdin
+	@docker compose run --rm --no-deps -T php bin/console api:openapi:export > api/var/openapi.json
+	@docker run --rm -v $$(pwd)/api:/spec redocly/cli:2.98.0 lint var/openapi.json
 
 redocly: openapi-lint ## Alias for "openapi-lint"
 
 security-check: ## Run Security Check
-	@docker compose run --rm --no-deps php symfony check:security
-	@docker compose --profile provisioning run --rm --entrypoint "" provisioner symfony check:security
+	@docker compose run --rm --no-deps php composer audit --locked
+	@docker compose --profile provisioning run --rm --entrypoint "" provisioner composer audit --locked
 
 test-pwa: ## Run Vitest unit tests (frontend)
 	@docker compose exec -w /srv/app/pwa pwa npm run test:unit
