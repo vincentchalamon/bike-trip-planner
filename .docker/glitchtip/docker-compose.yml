@@ -20,7 +20,7 @@ services:
       POSTGRES_USER: glitchtip
       POSTGRES_PASSWORD: ${GLITCHTIP_DB_PASSWORD:?GLITCHTIP_DB_PASSWORD is required}
     volumes:
-      - glitchtip_postgres_data:/var/lib/postgresql/data
+      - glitchtip_postgres_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U glitchtip -d glitchtip"]
       interval: 10s

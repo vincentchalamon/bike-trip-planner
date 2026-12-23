@@ -12,7 +12,7 @@ Four containers on an isolated Docker network:
 
 | Container | Image | Role |
 | --- | --- | --- |
-| `glitchtip-postgres` | `postgres:18-alpine` | Dedicated PostgreSQL (not shared with the app). |
+| `glitchtip-postgres` | `postgres:19-alpine` | Dedicated PostgreSQL (not shared with the app). |
 | `glitchtip-redis` | `redis:7-alpine` | Celery broker + cache. |
 | `glitchtip-web` | `glitchtip/glitchtip:latest` | HTTP UI + ingestion API (published on `:8000`). |
 | `glitchtip-worker` | `glitchtip/glitchtip:latest` | Celery worker + beat (event ingestion, retention sweeper). |

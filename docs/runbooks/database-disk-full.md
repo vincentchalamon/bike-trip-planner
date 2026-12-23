@@ -1,6 +1,6 @@
 # Database Disk Full
 
-PostgreSQL 18 persists users, trip configurations and stages (JSONB) per ADR-022. Since the PG split (ADR-060) the app database (PG-app, service `database` of the prod stack) is separate from the shared PG-reference (`pg-reference` project). Both share the VM boot volume (Oracle Always Free: 200 GB of block storage in total) with Docker images, the Valhalla tiles and every preview stack, so disk pressure is the most likely "silent killer".
+PostgreSQL 19 persists users, trip configurations and stages (JSONB) per ADR-022. Since the PG split (ADR-060) the app database (PG-app, service `database` of the prod stack) is separate from the shared PG-reference (`pg-reference` project). Both share the VM boot volume (Oracle Always Free: 200 GB of block storage in total) with Docker images, the Valhalla tiles and every preview stack, so disk pressure is the most likely "silent killer".
 
 In production, run the commands below with the `dc` alias from [README.md](README.md#conventions) instead of `docker compose`.
 

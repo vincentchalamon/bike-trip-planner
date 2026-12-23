@@ -111,7 +111,7 @@ jobs:
         # CREATE EXTENSION postgis migration (ADR-040) runs here too — the test
         # DB engine must match the app's PostGIS-enabled Postgres. The init
         # script also enables postgis on POSTGRES_DB and template1.
-        image: postgis/postgis:18-3.7-alpine
+        image: postgis/postgis:19-3.7-alpine
         env:
           POSTGRES_USER: app
           POSTGRES_PASSWORD: "!ChangeMe!"
@@ -156,12 +156,12 @@ jobs:
         working-directory: api
         env:
           XDEBUG_MODE: coverage
-          DATABASE_URL: "postgresql://app:!ChangeMe!@database:5432/app?serverVersion=18&charset=utf8"
+          DATABASE_URL: "postgresql://app:!ChangeMe!@database:5432/app?serverVersion=19&charset=utf8"
           # PG split (ADR-060): a single Postgres backs both connections in CI, so
           # the reference URL points at the same service (Foundry migrates both
           # histories onto the `_test` database). It defaults to DATABASE_URL anyway
           # (services.php); set explicitly to mirror the prod wiring.
-          REFERENCE_DATABASE_URL: "postgresql://app:!ChangeMe!@database:5432/app?serverVersion=18&charset=utf8"
+          REFERENCE_DATABASE_URL: "postgresql://app:!ChangeMe!@database:5432/app?serverVersion=19&charset=utf8"
           REDIS_URL: "redis://redis:6379"
           # Mirrors compose.yaml, which sets LOCK_DSN on both php and worker. Stage
           # writes are serialised through the Symfony lock (ADR-066); with no DSN the
@@ -189,7 +189,7 @@ jobs:
       options: --user root
     services:
       database:
-        image: postgis/postgis:18-3.7-alpine
+        image: postgis/postgis:19-3.7-alpine
         env:
           POSTGRES_USER: app
           POSTGRES_PASSWORD: "!ChangeMe!"
@@ -230,7 +230,7 @@ jobs:
         working-directory: provisioner
         env:
           XDEBUG_MODE: coverage
-          DATABASE_URL: "postgresql://app:!ChangeMe!@database:5432/app_test?serverVersion=18&charset=utf8"
+          DATABASE_URL: "postgresql://app:!ChangeMe!@database:5432/app_test?serverVersion=19&charset=utf8"
           REDIS_URL: "redis://redis:6379"
           FRONTEND_URL: "https://localhost"
         run: vendor/bin/phpunit --display-skipped --coverage-clover coverage/clover.xml

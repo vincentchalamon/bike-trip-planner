@@ -59,7 +59,7 @@ Every command below runs **from the worktree root** — the `docker run` resolve
 
 docker run --rm --network bike-trip-planner_backend -u 1000:1000 -e APP_ENV=test -e XDEBUG_MODE=off \
   -e JWT_PASSPHRASE=test -e OAUTH_PASSPHRASE=test \
-  -e DATABASE_URL="postgresql://app:!ChangeMe!@database:5432/app?serverVersion=18&charset=utf8" \
+  -e DATABASE_URL="postgresql://app:!ChangeMe!@database:5432/app?serverVersion=19&charset=utf8" \
   -e REDIS_URL="redis://:ChangeMeRedis@redis:6379" -e LOCK_DSN="redis://:ChangeMeRedis@redis:6379" -e FRONTEND_URL="https://localhost" \
   -v "$PWD/api:/app" -v "$PWD/api/var:/app/var" -v "$PWD/docs:/docs:ro" -v "$PWD/core:/core:ro" \
   -w /app --entrypoint vendor/bin/phpunit bike-trip-planner-php:dev --no-coverage tests/Unit tests/Integration

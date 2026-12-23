@@ -20,7 +20,7 @@ Web (Next.js 16) / Mobile (Expo)      PHP backend (API Platform 5 on Symfony 8.2
   Zustand + Immer (in-memory)           Valhalla routing + PostGIS reference data
   openapi-fetch (typed)                 Async workers (Symfony Messenger)
   Mercure SSE (real-time)        <--    Mercure publisher, Open-Meteo weather
-                                        PostgreSQL 18 + Redis
+                                        PostgreSQL 19 + Redis
 ```
 <!-- markdownlint-enable MD040 -->
 
@@ -41,7 +41,7 @@ See [Architecture](architecture.md) for the full picture and the reasoning behin
 | Layer | Technology |
 |---|---|
 | Backend | PHP 8.5, Symfony 8.1, API Platform 5.0, Doctrine ORM 3, FrankenPHP (Caddy + Mercure) |
-| Data | PostgreSQL 18 + PostGIS, Redis 8, Valhalla (routing) |
+| Data | PostgreSQL 19 + PostGIS, Redis 8, Valhalla (routing) |
 | Web | Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS 4 |
 | Mobile | Expo SDK 58, React Native 0.88, MapLibre React Native |
 | State | Zustand + Immer (in-memory), Mercure SSE (real-time) |

@@ -133,5 +133,12 @@ usually stale, not protective.
   stays on 8.6. Lift when Xdebug supports PHP 8.6.
 - npm overrides on `plist` and `css-select`: `simple-plist` and `react-native-svg` still ask
   for lines with high advisories (GHSA-rwwr-mcmf-whxp, GHSA-42h4-gpjh-8xhf).
+- PostgreSQL 19 for the app, the reference database, CI and the backup restore test, with no
+  data migration since nothing is deployed. The data directory is per major version, so an
+  existing local volume is left alone and the new cluster starts empty.
+- Valhalla 3.9.3, from `ghcr.io/valhalla/valhalla-scripted`: the gis-ops image stops at 3.5.1.
+  It runs as root and enables `use_default_speeds_config` by default, which re-runs a build
+  stage when the file is missing; it is off here, the serving container must never build
+  (#881). Rebuild the graph with `make routing-build`.
 - Still held, unchanged: TypeScript 7, ESLint 10, React 19.3 and Expo SDK 58 (SDK 59 is only on
   the `next` tag, so React Native stays on 0.88).

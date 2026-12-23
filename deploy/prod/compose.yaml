@@ -41,7 +41,7 @@ x-prod-env: &prod-env
   # Shared read-only PG-référence (osm/tourism, ADR-060), reached on btp-shared
   # as the `reference_ro` role Ansible creates (shared_infra). The prod env file
   # sets the full DSN (env.j2); the fallback only keeps the shape documented.
-  REFERENCE_DATABASE_URL: "${REFERENCE_DATABASE_URL:-postgresql://reference_ro:${REFERENCE_DB_PASSWORD:-}@pg-reference:5432/reference?serverVersion=18&charset=utf8}"
+  REFERENCE_DATABASE_URL: "${REFERENCE_DATABASE_URL:-postgresql://reference_ro:${REFERENCE_DB_PASSWORD:-}@pg-reference:5432/reference?serverVersion=19&charset=utf8}"
 
 services:
   php:

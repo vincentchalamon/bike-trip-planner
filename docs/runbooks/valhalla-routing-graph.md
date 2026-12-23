@@ -85,7 +85,7 @@ This starts the one-shot `valhalla-builder` (profile `routing-build`), which:
    extract present in the volume;
 3. packs `valhalla_tiles.tar` and exits.
 
-Adding a country means naming the whole perimeter, because the gis-ops image
+Adding a country means naming the whole perimeter, because the Valhalla image
 cannot extend an existing graph:
 
 ```bash
@@ -136,7 +136,7 @@ ls -lh valhalla-france-*.tar.gz
 ```
 
 Packaging only `valhalla_tiles.tar` (not the unpacked `valhalla_tiles/` dir, nor
-the multi-GB `*.osm.pbf` extracts) keeps the artifact small; the gis-ops
+the multi-GB `*.osm.pbf` extracts) keeps the artifact small; the Valhalla image
 entrypoint re-extracts it on boot.
 
 ### 4. Upload to the production VM
