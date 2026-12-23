@@ -37,6 +37,7 @@ use Zenstruck\Foundry\Attribute\ResetDatabase;
 #[ResetDatabase]
 final class McpEditStagesTest extends ApiTestCase
 {
+    use AssertsMcpRefusalsTrait;
     use IssuesOAuthTokensTrait;
     use JwtAuthTestTrait;
 
@@ -363,12 +364,7 @@ final class McpEditStagesTest extends ApiTestCase
 
     private function error(ResponseInterface $response): string
     {
-        $envelope = $response->toArray(false);
-
-        $message = $envelope['error']['message'] ?? null;
-        self::assertIsString($message, json_encode($envelope, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_UNICODE));
-
-        return $message;
+        return $this->assertToolRefused($response->toArray(false));
     }
 
     /**

@@ -30,6 +30,7 @@ use Zenstruck\Foundry\Attribute\ResetDatabase;
 #[ResetDatabase]
 final class McpChooseAccommodationTest extends ApiTestCase
 {
+    use AssertsMcpRefusalsTrait;
     use IssuesOAuthTokensTrait;
     use JwtAuthTestTrait;
 
@@ -119,7 +120,7 @@ final class McpChooseAccommodationTest extends ApiTestCase
             'selectedAccommodationLon' => self::LON,
         ])->toArray(false);
 
-        self::assertArrayHasKey('error', $envelope, json_encode($envelope, \JSON_THROW_ON_ERROR));
+        $this->assertToolRefused($envelope);
         self::assertNull($this->stages()[0]->selectedAccommodation);
     }
 

@@ -19,13 +19,14 @@ final readonly class GpxNormalizer extends AbstractStageNormalizer
     }
 
     /**
-     * @return array{lat: float, lon: float, name: string, symbol: string, type: string}
+     * @return array{lat: float, lon: float, name: string, symbol: string, type: string, ...}
      */
     #[\Override]
     protected function buildWaypointEntry(string $name, string $category, float $lat, float $lon): array
     {
-        return parent::buildWaypointEntry($name, $category, $lat, $lon) + [
-            'symbol' => WaypointMapper::gpxSymbol($category),
-        ];
+        $entry = parent::buildWaypointEntry($name, $category, $lat, $lon);
+        $entry['symbol'] = WaypointMapper::gpxSymbol($category);
+
+        return $entry;
     }
 }

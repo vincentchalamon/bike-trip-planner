@@ -39,6 +39,7 @@ use Zenstruck\Foundry\Attribute\ResetDatabase;
 #[ResetDatabase]
 final class McpIndistinguishabilityTest extends ApiTestCase
 {
+    use AssertsMcpRefusalsTrait;
     use IssuesOAuthTokensTrait;
     use JwtAuthTestTrait;
 
@@ -131,11 +132,13 @@ final class McpIndistinguishabilityTest extends ApiTestCase
 
         $token = $this->issueAccessTokenFor($this->owner);
 
-        self::assertStringNotContainsString('"error"', $this->call($tool, $someoneElses, $token), \sprintf('The owner cannot read their own record through "%s".', $tool));
+        $served = $this->request($tool, $someoneElses, $token)->toArray(false);
+        self::assertIsArray($served['result'] ?? null);
+        self::assertArrayHasKey('structuredContent', $served['result'], \sprintf('The owner cannot read their own record through "%s".', $tool));
 
         // And the unknown identifiers really are unknown, or the comparison above would be
         // between two answers that both happen to succeed.
-        self::assertStringContainsString('"error"', $this->call($tool, $nothing, $token));
+        $this->assertToolRefused($this->request($tool, $nothing, $token)->toArray(false));
     }
 
     /**

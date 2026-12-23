@@ -26,7 +26,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
  *
  * ⚠ The check runs BEFORE the MCP server, on `kernel.request`, and that is not a stylistic
  * choice. Measured: an `AccessDeniedException` raised by a tool's `security:` expression is
- * caught INSIDE the MCP SDK and returned as a JSON-RPC error (-32603, HTTP 400). It never
+ * caught INSIDE the MCP handler and returned as a tool result flagged `isError`. It never
  * reaches `kernel.exception`, so neither this listener nor
  * {@see HideForbiddenAsNotFoundListener} would see it there. Deciding beforehand also means
  * a call with the wrong scope runs no provider at all, which is what matters the day a tool

@@ -560,8 +560,8 @@ final class HealthControllerTest extends ApiTestCase
     }
 
     /**
-     * @param list<array{0: string, 1: string, 2: string}> $zones     slug, name, country
-     * @param list<string>                                 $perimeter country slugs the routing graph was built from
+     * @param list<list{string, string, string}> $zones     slug, name, country
+     * @param list<string>                       $perimeter country slugs the routing graph was built from
      */
     private function seedZones(array $zones, array $perimeter): void
     {

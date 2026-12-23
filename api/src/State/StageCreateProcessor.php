@@ -49,19 +49,22 @@ final readonly class StageCreateProcessor implements ProcessorInterface
         $tripRequest = $this->tripStateManager->getRequest($tripId);
         \assert($tripRequest instanceof TripRequest);
 
-        if (null === $data->startPoint || null === $data->endPoint) {
+        $startPoint = $data->startPoint;
+        $endPoint = $data->endPoint;
+
+        if (null === $startPoint || null === $endPoint) {
             throw new UnprocessableEntityHttpException('startPoint and endPoint are required to create a stage.');
         }
 
         $distance = $this->distanceCalculator
-                ->distanceBetween($data->startPoint, $data->endPoint) / 1000.0;
+                ->distanceBetween($startPoint, $endPoint) / 1000.0;
 
         $position = null;
         $newStage = null;
 
         // Read, edit and write as one unit: an enrichment worker writing a column in
         // between would otherwise be reverted by the snapshot read here.
-        $write = $this->stageStore->mutateStages($tripId, function (array $stages) use ($tripId, $data, $distance, &$position, &$newStage): array {
+        $write = $this->stageStore->mutateStages($tripId, function (array $stages) use ($tripId, $data, $startPoint, $endPoint, $distance, &$position, &$newStage): array {
             $position = $data->position ?? \count($stages);
 
             if ($position < 0 || $position > \count($stages)) {
@@ -73,9 +76,9 @@ final readonly class StageCreateProcessor implements ProcessorInterface
                 dayNumber: $position + 1,
                 distance: $distance,
                 elevation: 0.0,
-                startPoint: $data->startPoint,
-                endPoint: $data->endPoint,
-                geometry: [$data->startPoint, $data->endPoint],
+                startPoint: $startPoint,
+                endPoint: $endPoint,
+                geometry: [$startPoint, $endPoint],
                 label: $data->label,
             );
 
