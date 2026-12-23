@@ -394,7 +394,7 @@ jobs:
           echo "$EXTRA_ARGS" >> $GITHUB_ENV
           echo "EOF" >> $GITHUB_ENV
       - name: Run PHP CS Fixer
-        uses: docker://oskarstark/php-cs-fixer-ga@sha256:30b68128786ec1bf00011e7d29a88bfa5d538e186c6c60ee32d04963fcaabe11
+        uses: docker://oskarstark/php-cs-fixer-ga@sha256:cecf1d5f37aa788bc027a6b5c9c73673c1ff641a9d4923f8ac971d6f8d1866de
         with:
           args: --config=api/.php-cs-fixer.dist.php -v --dry-run --stop-on-violation --using-cache=no ${{ env.PHPCS_EXTRA_ARGS }}"
 
@@ -429,7 +429,7 @@ jobs:
           echo "$EXTRA_ARGS" >> $GITHUB_ENV
           echo "EOF" >> $GITHUB_ENV
       - name: Run PHP CS Fixer
-        uses: docker://oskarstark/php-cs-fixer-ga@sha256:30b68128786ec1bf00011e7d29a88bfa5d538e186c6c60ee32d04963fcaabe11
+        uses: docker://oskarstark/php-cs-fixer-ga@sha256:cecf1d5f37aa788bc027a6b5c9c73673c1ff641a9d4923f8ac971d6f8d1866de
         with:
           args: --config=provisioner/.php-cs-fixer.dist.php -v --dry-run --stop-on-violation --using-cache=no ${{ env.PHPCS_EXTRA_ARGS }}"
 
@@ -441,7 +441,7 @@ jobs:
       (needs.changes.outputs.docs == 'true' || needs.changes.result == 'failure')
     runs-on: ubuntu-latest
     container:
-      image: davidanson/markdownlint-cli2:v0.24.2
+      image: davidanson/markdownlint-cli2:v0.25.0
       options: --user root
     steps:
       - name: Checkout
@@ -757,7 +757,7 @@ jobs:
           docker run --network host
           -w /app -v .:/app
           --rm --ipc=host -e CI -e E2E_JWT
-          mcr.microsoft.com/playwright:v1.65.2-noble
+          mcr.microsoft.com/playwright:v1.66.1-noble
           /bin/sh -c 'npm ci; cd pwa && npx playwright test'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
@@ -841,7 +841,7 @@ jobs:
           docker run --network host
           -w /app -v .:/app
           --rm --ipc=host
-          mcr.microsoft.com/playwright:v1.65.2-noble
+          mcr.microsoft.com/playwright:v1.66.1-noble
           /bin/sh -c 'npm ci; cd pwa && npx bddgen --config playwright.bdd.config.ts'
       - name: Mint a JWT for the shared-trip seed
         # The /s/{code} page fetches the share server-side, out of page.route()'s
@@ -864,7 +864,7 @@ jobs:
           docker run --network host
           -w /app -v .:/app
           --rm --ipc=host -e CI -e E2E_JWT
-          mcr.microsoft.com/playwright:v1.65.2-noble
+          mcr.microsoft.com/playwright:v1.66.1-noble
           /bin/sh -c 'cd pwa && npx playwright test --config playwright.bdd.config.ts'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()

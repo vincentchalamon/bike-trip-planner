@@ -38,7 +38,7 @@ docker run --rm -v "$PWD/api:/app" -w /app -e PHP_CS_FIXER_IGNORE_ENV=1 --entryp
 # `Missing script`. In a worktree the Make target is unusable anyway — it goes through
 # `docker compose run --no-deps pwa`, i.e. the empty node_modules volume.
 cd pwa && node_modules/.bin/tsc --noEmit && node_modules/.bin/eslint <files> \
-  && npx --yes prettier@3.9.6 --check <files> && npm run i18n:check
+  && npx --yes prettier@3.10.3 --check <files> && npm run i18n:check
 ```
 
 Run each leg so you actually see its output. Piping through `| tail` hides an `npm error Missing script` behind the pipe's zero exit status, which reads as a silent pass — that trap produced two unfounded "i18n green" claims during Sprint 44.
