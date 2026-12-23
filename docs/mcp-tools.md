@@ -539,17 +539,21 @@ On the OAuth endpoints:
 
 ### JSON-RPC errors
 
-Once a request is authenticated, refusals come back as JSON-RPC errors in an HTTP response
-the MCP SDK writes.
+Once a request is authenticated, protocol-level refusals come back as JSON-RPC errors in an
+HTTP response the MCP SDK writes.
 
 | Code | Message / data | When |
 |---|---|---|
 | -32000 | `insufficient_scope: ...`, `data: {"error": "insufficient_scope", "scope": "<scope>"}` | The token lacks the tool's scope and the call was not caught by the HTTP 403 check (no or encoded `Mcp-Name` header, batch). Also returned, with `scope: null`, for a tool name the server does not know |
 | -32000 | `rate_limited: too many calls from this agent. Retry in N seconds.`, `data: {"error": "rate_limited", "retryAfter": N}` | `mcp_tool_call` or `mcp_mutation` exceeded |
 | -32602 | `Invalid parameters for tool '<name>': ...` | Arguments do not match the tool's input schema |
-| -32603 | Message of the refusal | Any refusal raised while running the tool (see below) |
+| -32603 | Generic message | The server failed while running the tool |
 
-Refusals raised by a tool carry a message meant to be acted on. Examples from the code:
+### Tool refusals
+
+A refusal raised while running a tool is a tool result, not a JSON-RPC error: `result.isError`
+is `true` and `result.content[0].text` carries a message meant to be acted on. Examples from
+the code:
 
 | Situation | Message |
 |---|---|

@@ -116,12 +116,12 @@ services:
       # redis://localhost:6379 (unreachable from the container) -> trip creation
       # 500s in prod (finding F1). Redis is the `redis` service. See ADR-022.
       LOCK_DSN: "redis://:${REDIS_PASSWORD:-ChangeMeRedis}@redis:6379"
-      DATABASE_URL: "postgresql://${DATABASE_USERNAME:-app}:${DATABASE_PASSWORD:-!ChangeMe!}@database:5432/${DATABASE_NAME:-bike_trip_planner}?serverVersion=18&charset=utf8"
+      DATABASE_URL: "postgresql://${DATABASE_USERNAME:-app}:${DATABASE_PASSWORD:-!ChangeMe!}@database:5432/${DATABASE_NAME:-bike_trip_planner}?serverVersion=19&charset=utf8"
       # Shared read-only PG-référence (osm/tourism reads, ADR-060). Defaults to the
       # SAME `database` service so a single Postgres still works in dev/CI; prod/Ansible
       # points it at the separate PG-référence host. Wired here (the iso-prod base) so it
       # is not silently empty in prod — same discipline as MAILER_DSN below.
-      REFERENCE_DATABASE_URL: "${REFERENCE_DATABASE_URL:-postgresql://${DATABASE_USERNAME:-app}:${DATABASE_PASSWORD:-!ChangeMe!}@database:5432/${DATABASE_NAME:-bike_trip_planner}?serverVersion=18&charset=utf8}"
+      REFERENCE_DATABASE_URL: "${REFERENCE_DATABASE_URL:-postgresql://${DATABASE_USERNAME:-app}:${DATABASE_PASSWORD:-!ChangeMe!}@database:5432/${DATABASE_NAME:-bike_trip_planner}?serverVersion=19&charset=utf8}"
       JWT_SECRET_KEY: /run/secrets/jwt_private_key
       JWT_PUBLIC_KEY: /run/secrets/jwt_public_key
       JWT_PASSPHRASE: "${JWT_PASSPHRASE}"
@@ -265,9 +265,9 @@ services:
       # redis://localhost:6379 (unreachable from the container) -> trip creation
       # 500s in prod (finding F1). Redis is the `redis` service. See ADR-022.
       LOCK_DSN: "redis://:${REDIS_PASSWORD:-ChangeMeRedis}@redis:6379"
-      DATABASE_URL: "postgresql://${DATABASE_USERNAME:-app}:${DATABASE_PASSWORD:-!ChangeMe!}@database:5432/${DATABASE_NAME:-bike_trip_planner}?serverVersion=18&charset=utf8"
+      DATABASE_URL: "postgresql://${DATABASE_USERNAME:-app}:${DATABASE_PASSWORD:-!ChangeMe!}@database:5432/${DATABASE_NAME:-bike_trip_planner}?serverVersion=19&charset=utf8"
       # Shared read-only PG-référence (osm/tourism reads, ADR-060). Same default as php.
-      REFERENCE_DATABASE_URL: "${REFERENCE_DATABASE_URL:-postgresql://${DATABASE_USERNAME:-app}:${DATABASE_PASSWORD:-!ChangeMe!}@database:5432/${DATABASE_NAME:-bike_trip_planner}?serverVersion=18&charset=utf8}"
+      REFERENCE_DATABASE_URL: "${REFERENCE_DATABASE_URL:-postgresql://${DATABASE_USERNAME:-app}:${DATABASE_PASSWORD:-!ChangeMe!}@database:5432/${DATABASE_NAME:-bike_trip_planner}?serverVersion=19&charset=utf8}"
       JWT_SECRET_KEY: /run/secrets/jwt_private_key
       JWT_PUBLIC_KEY: /run/secrets/jwt_public_key
       JWT_PASSPHRASE: "${JWT_PASSPHRASE}"
@@ -407,14 +407,14 @@ services:
   # unavailable nor flap the container. Its only input is the valhalla-tiles
   # volume: it has no bind mount, so a clean checkout has nothing to seed.
   #
-  # On a volume with no graph yet the gis-ops entrypoint exits with
+  # On a volume with no graph yet the image entrypoint exits with
   # "No local PBF files, valhalla_tiles.tar and no tile URLs found. Nothing to
   # do." That is intended for a serve-only service: run `make routing-build
   # <slug>` first. This is why the routing profile is opt-in and is no longer
   # enabled by `make start-dev`.
   # See docs/runbooks/valhalla-routing-graph.md and ADR-036.
   valhalla:
-    image: ghcr.io/gis-ops/docker-valhalla/valhalla:3.5.1@sha256:d154396aa2499f463f3d5419ef3f107063247a4ffbed80dbcdf952aa53172d97
+    image: ghcr.io/valhalla/valhalla-scripted:3.9.3@sha256:d438516425e785442562852d2f38d048478b6895bb15850491b81332f85bc4be
     restart: unless-stopped
     profiles: ["routing"]
     # Requalified in #881. The former 2 GB covered one container doing two
@@ -445,6 +445,8 @@ services:
       build_elevation: "False"
       build_admins: "False"
       build_time_zones: "False"
+      # On by default: it would download a file, then re-run a build stage at boot.
+      use_default_speeds_config: "False"
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:8002/status || exit 1"]
       interval: 10s
@@ -469,7 +471,7 @@ services:
   # routing-build <slug> [slug...]` always passes it explicitly and refuses to run
   # without an argument.
   valhalla-builder:
-    image: ghcr.io/gis-ops/docker-valhalla/valhalla:3.5.1@sha256:d154396aa2499f463f3d5419ef3f107063247a4ffbed80dbcdf952aa53172d97
+    image: ghcr.io/valhalla/valhalla-scripted:3.9.3@sha256:d438516425e785442562852d2f38d048478b6895bb15850491b81332f85bc4be
     profiles: ["routing-build"]
     restart: "no"
     entrypoint: ["/bin/bash", "/routing/build-routing-graph.sh"]
@@ -490,14 +492,15 @@ services:
       # built when missing.
       build_admins: "Force"
       build_time_zones: "True"
+      use_default_speeds_config: "False"
 
   database:
     # PostGIS-enabled Postgres. The local-first Tier-1 reference index
     # (POI/accommodations/water/admin/cycle) is imported by the provisioner and
     # read via spatial corridor queries (ST_DWithin), replacing the runtime
     # Overpass dependency. The Alpine variant keeps the small footprint of the
-    # former postgres:18-alpine base (same PG18 binaries + data layout). ADR-040.
-    image: postgis/postgis:18-3.7-alpine
+    # plain postgres:19-alpine image (same binaries + data layout). ADR-040.
+    image: postgis/postgis:19-3.7-alpine
     restart: unless-stopped
     networks:
       - backend

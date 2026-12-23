@@ -38,7 +38,7 @@ You now have:
 | `php`         | `https://localhost/docs`| API Platform backend, served by FrankenPHP (Caddy + Mercure hub) |
 | `pwa`         | `https://localhost`     | Next.js web app, proxied by the same Caddy                     |
 | `worker`      | internal                | Symfony Messenger consumers (2 replicas by default)            |
-| `database`    | internal                | PostgreSQL 18 with PostGIS                                     |
+| `database`    | internal                | PostgreSQL 19 with PostGIS                                     |
 | `redis`       | internal                | Cache, computation state and Messenger transport               |
 | `mailcatcher` | `http://localhost:1080` | Catches every email the app sends                              |
 

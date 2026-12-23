@@ -57,3 +57,9 @@ parameters:
         # include.fileNotFound rule, new in PHPStan 2.2.14's bleeding edge.
         - identifier: include.fileNotFound
           path: config/bootstrap.php
+        # These assertions pin the wire values the clients key on. PHPStan reads the
+        # value off the enum case, so it calls them always true: that is the point.
+        - identifier: staticMethod.alreadyNarrowedType
+          path: tests/Unit/Enum/NotificationCategoryTest.php
+        - identifier: method.alreadyNarrowedType
+          path: tests/Unit/ApiResource/AlertActionTest.php

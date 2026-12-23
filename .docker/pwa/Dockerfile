@@ -2,7 +2,7 @@
 
 
 # Versions
-FROM docker.io/node:26@sha256:6d0ae40489ede3f88e546051a5cfb39e4f84390909f8966590da1956b37ad65c AS node_upstream
+FROM docker.io/node:26@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS node_upstream
 
 
 # Base stage for dev and build

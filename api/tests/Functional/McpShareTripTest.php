@@ -29,6 +29,7 @@ use Zenstruck\Foundry\Attribute\ResetDatabase;
 #[ResetDatabase]
 final class McpShareTripTest extends ApiTestCase
 {
+    use AssertsMcpRefusalsTrait;
     use IssuesOAuthTokensTrait;
     use JwtAuthTestTrait;
 
@@ -132,7 +133,7 @@ final class McpShareTripTest extends ApiTestCase
         // Replayed, the token buys nothing. It is spent whether or not it matched, so a second
         // destructive call has to go round the loop again.
         $replay = $this->tool('unshare_trip', ['tripId' => self::TRIP_ID, 'confirmationToken' => $token])->toArray(false);
-        self::assertArrayHasKey('error', $replay);
+        $this->assertToolRefused($replay);
     }
 
     /**
@@ -150,8 +151,8 @@ final class McpShareTripTest extends ApiTestCase
         $someoneElses = $this->tool('share_trip', ['tripId' => self::TRIP_ID], $strangerToken)->toArray(false);
         $nothingAtAll = $this->tool('share_trip', ['tripId' => '01936f6e-0000-7000-8000-00000000dead'], $strangerToken)->toArray(false);
 
-        self::assertSame($someoneElses['error'] ?? null, $nothingAtAll['error'] ?? null);
-        self::assertArrayHasKey('error', $someoneElses);
+        self::assertSame($this->assertToolRefused($someoneElses), $this->assertToolRefused($nothingAtAll));
+        self::assertSame($someoneElses, $nothingAtAll);
         self::assertStringNotContainsString('Vercors', json_encode($someoneElses, \JSON_THROW_ON_ERROR));
     }
 

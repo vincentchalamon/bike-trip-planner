@@ -52,7 +52,7 @@ x-preview-env: &preview-env
   VALHALLA_BASE_URI: http://valhalla:8002
   # Shared read-only PG-référence (osm/tourism reads, ADR-060), reached on btp-shared-preview.
   # Same default as the prod overlay; overridable wholesale from the VM `.env`.
-  REFERENCE_DATABASE_URL: "${REFERENCE_DATABASE_URL:-postgresql://reference_ro:${REFERENCE_DB_PASSWORD:-}@pg-reference:5432/reference?serverVersion=18&charset=utf8}"
+  REFERENCE_DATABASE_URL: "${REFERENCE_DATABASE_URL:-postgresql://reference_ro:${REFERENCE_DB_PASSWORD:-}@pg-reference:5432/reference?serverVersion=19&charset=utf8}"
 
 services:
   php:

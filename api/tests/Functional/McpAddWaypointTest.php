@@ -35,6 +35,7 @@ use Zenstruck\Foundry\Attribute\ResetDatabase;
 #[ResetDatabase]
 final class McpAddWaypointTest extends ApiTestCase
 {
+    use AssertsMcpRefusalsTrait;
     use IssuesOAuthTokensTrait;
     use JwtAuthTestTrait;
 
@@ -99,8 +100,7 @@ final class McpAddWaypointTest extends ApiTestCase
             'waypointLon' => 6.15,
         ])->toArray(false);
 
-        $message = $envelope['error']['message'] ?? null;
-        self::assertIsString($message, json_encode($envelope, \JSON_THROW_ON_ERROR));
+        $message = $this->assertToolRefused($envelope);
         self::assertStringContainsString('locked', $message);
     }
 
@@ -116,8 +116,7 @@ final class McpAddWaypointTest extends ApiTestCase
             'waypointLon' => 6.15,
         ])->toArray(false);
 
-        $message = $envelope['error']['message'] ?? null;
-        self::assertIsString($message, json_encode($envelope, \JSON_THROW_ON_ERROR));
+        $message = $this->assertToolRefused($envelope);
         self::assertStringContainsString('not found', $message);
     }
 

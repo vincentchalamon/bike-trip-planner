@@ -28,6 +28,7 @@ use Zenstruck\Foundry\Attribute\ResetDatabase;
 #[ResetDatabase]
 final class McpDeleteTripTest extends ApiTestCase
 {
+    use AssertsMcpRefusalsTrait;
     use IssuesOAuthTokensTrait;
     use JwtAuthTestTrait;
 
@@ -86,9 +87,9 @@ final class McpDeleteTripTest extends ApiTestCase
         $done = $this->structured($this->tool('delete_trip', ['id' => self::TRIP_ID, 'confirmationToken' => $token]));
         self::assertIsString($done['result'] ?? null);
 
-        // And the trip is gone, which on this transport reads as an error rather than a 404.
+        // And the trip is gone, which on this transport reads as a refusal rather than a 404.
         $gone = $this->tool('get_trip', ['id' => self::TRIP_ID])->toArray(false);
-        self::assertArrayHasKey('error', $gone);
+        $this->assertToolRefused($gone);
     }
 
     /**
@@ -120,8 +121,7 @@ final class McpDeleteTripTest extends ApiTestCase
 
         $refused = $this->tool('analyze_trip', ['id' => self::TRIP_ID])->toArray(false);
 
-        self::assertArrayHasKey('error', $refused);
-        self::assertStringContainsString('locked', strtolower(json_encode($refused, \JSON_THROW_ON_ERROR)));
+        self::assertStringContainsString('locked', $this->assertToolRefused($refused));
     }
 
     #[Test]
@@ -135,8 +135,8 @@ final class McpDeleteTripTest extends ApiTestCase
         $someoneElses = $this->tool('delete_trip', ['id' => self::TRIP_ID], $strangerToken)->toArray(false);
         $nothingAtAll = $this->tool('delete_trip', ['id' => '01936f6e-0000-7000-8000-00000000dead'], $strangerToken)->toArray(false);
 
-        self::assertSame($someoneElses['error'] ?? null, $nothingAtAll['error'] ?? null);
-        self::assertArrayHasKey('error', $someoneElses);
+        self::assertSame($this->assertToolRefused($someoneElses), $this->assertToolRefused($nothingAtAll));
+        self::assertSame($someoneElses, $nothingAtAll);
         self::assertStringNotContainsString('Vercors', json_encode($someoneElses, \JSON_THROW_ON_ERROR));
     }
 

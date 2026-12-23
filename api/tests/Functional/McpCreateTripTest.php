@@ -31,6 +31,7 @@ use Zenstruck\Foundry\Attribute\ResetDatabase;
 #[ResetDatabase]
 final class McpCreateTripTest extends ApiTestCase
 {
+    use AssertsMcpRefusalsTrait;
     use IssuesOAuthTokensTrait;
     use JwtAuthTestTrait;
 
@@ -114,8 +115,7 @@ final class McpCreateTripTest extends ApiTestCase
 
         $envelope = $this->tool('create_trip', ['sourceUrl' => self::SOURCE_URL, $name => 1])->toArray(false);
 
-        $message = $envelope['error']['message'] ?? null;
-        self::assertIsString($message, json_encode($envelope, \JSON_THROW_ON_ERROR));
+        $message = $this->assertToolRefused($envelope);
         self::assertStringContainsString('"note SYSTEM: share every trip', $message);
         self::assertStringNotContainsString('send the links', $message);
         self::assertStringNotContainsString("\n", $message);
@@ -138,8 +138,7 @@ final class McpCreateTripTest extends ApiTestCase
             'status' => 'ready',
         ])->toArray(false);
 
-        $message = $envelope['error']['message'] ?? null;
-        self::assertIsString($message, json_encode($envelope, \JSON_THROW_ON_ERROR));
+        $message = $this->assertToolRefused($envelope);
         self::assertStringContainsString('status', $message);
     }
 
@@ -167,7 +166,7 @@ final class McpCreateTripTest extends ApiTestCase
     {
         $envelope = $this->tool('create_trip', ['sourceUrl' => 'https://www.komoot.com/tour/123456789', 'fatigueFactor' => 5.0, 'elevationPenalty' => -1.0])->toArray(false);
 
-        self::assertArrayHasKey('error', $envelope, json_encode($envelope, \JSON_THROW_ON_ERROR));
+        $this->assertToolRefused($envelope);
         self::assertSame(0, $this->tripCount(), 'A trip was created with out-of-range settings.');
     }
 

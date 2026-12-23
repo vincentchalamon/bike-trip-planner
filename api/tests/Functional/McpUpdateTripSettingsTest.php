@@ -40,6 +40,7 @@ use Zenstruck\Foundry\Attribute\ResetDatabase;
 #[ResetDatabase]
 final class McpUpdateTripSettingsTest extends ApiTestCase
 {
+    use AssertsMcpRefusalsTrait;
     use IssuesOAuthTokensTrait;
     use JwtAuthTestTrait;
 
@@ -167,8 +168,7 @@ final class McpUpdateTripSettingsTest extends ApiTestCase
             'startDate' => '2099-01-01T00:00:00+00:00',
         ])->toArray(false);
 
-        $message = $envelope['error']['message'] ?? null;
-        self::assertIsString($message, json_encode($envelope, \JSON_THROW_ON_ERROR));
+        $message = $this->assertToolRefused($envelope);
         self::assertStringContainsString('locked', $message);
     }
 
@@ -184,7 +184,7 @@ final class McpUpdateTripSettingsTest extends ApiTestCase
             'maxDistancePerDay' => 95.0,
         ])->toArray(false);
 
-        self::assertArrayHasKey('error', $envelope, json_encode($envelope, \JSON_THROW_ON_ERROR));
+        $this->assertToolRefused($envelope);
         self::assertStringNotContainsString('confirmationToken', json_encode($envelope, \JSON_THROW_ON_ERROR));
     }
 
@@ -200,7 +200,7 @@ final class McpUpdateTripSettingsTest extends ApiTestCase
             'maxDistancePerDay' => 4000.0,
         ])->toArray(false);
 
-        self::assertArrayHasKey('error', $envelope, json_encode($envelope, \JSON_THROW_ON_ERROR));
+        $this->assertToolRefused($envelope);
         self::assertSame(80.0, $this->storedTrip()->maxDistancePerDay);
     }
 

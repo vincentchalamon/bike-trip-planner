@@ -68,7 +68,7 @@
 # --- Valhalla (shared, serve-only) — from the repo checkout (PR-A) -----------
 # Pre-create the tiles volume with the deterministic name the valhalla-shared
 # project uses, so we can seed it BEFORE the serve-only container starts (an
-# empty volume makes the gis-ops entrypoint exit with "Nothing to do", #881).
+# empty volume makes the image entrypoint exit with "Nothing to do", #881).
 - name: Create the valhalla tiles volume
   community.docker.docker_volume:
     name: "{{ valhalla_tiles_volume }}"

@@ -31,7 +31,7 @@ DATABASE_PASSWORD={{ vault_preview_database_password }}
 REDIS_PASSWORD={{ vault_preview_redis_password }}
 
 # Shared read-only PG-reference, as the same read-only role prod uses.
-REFERENCE_DATABASE_URL=postgresql://{{ pg_reference_ro_user }}:{{ vault_reference_ro_password | urlencode }}@pg-reference:5432/{{ vault_reference_db_name }}?serverVersion=18&charset=utf8
+REFERENCE_DATABASE_URL=postgresql://{{ pg_reference_ro_user }}:{{ vault_reference_ro_password | urlencode }}@pg-reference:5432/{{ vault_reference_db_name }}?serverVersion=19&charset=utf8
 VALHALLA_BASE_URI={{ valhalla_base_uri }}
 
 MAILER_DSN={{ vault_preview_mailer_dsn | default('null://null', true) }}
