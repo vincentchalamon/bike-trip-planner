@@ -71,8 +71,8 @@ jobs:
           code="$(printf '%s\n' "$files" | grep -vE "$noncode" || true)"
           flag() { if [ "$run_all" = true ] || printf '%s\n' "$code" | grep -qE "$1"; then echo true; else echo false; fi; }
           # The PHP jobs run in the images built from .docker (ci-images).
-          api=$(flag '^api/|^\.docker/php/')
-          provisioner=$(flag '^provisioner/|^\.docker/provisioner/')
+          api=$(flag '^api/|^\.docker/(php|postgis)/')
+          provisioner=$(flag '^provisioner/|^\.docker/(provisioner|postgis)/')
           # core/ is a workspace the web app imports, and the root workspace
           # manifests (package.json/-lock, .npmrc) affect the web build, so any of
           # them exercises the pwa jobs (and, via e2e below, Playwright).
@@ -114,6 +114,7 @@ jobs:
     outputs:
       php: ${{ steps.image.outputs.php }}
       provisioner: ${{ steps.image.outputs.provisioner }}
+      postgis: ${{ steps.image.outputs.postgis }}
     strategy:
       fail-fast: false
       matrix:
@@ -124,6 +125,8 @@ jobs:
           - service: provisioner
             target: dev
             inputs: .docker/provisioner api/migrations/schema/reference_schema.sql
+          - service: postgis
+            inputs: .docker/postgis
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -183,8 +186,11 @@ jobs:
         # PostGIS image: Foundry resets the test DB in "migrate" mode, so the
         # CREATE EXTENSION postgis migration (ADR-040) runs here too — the test
         # DB engine must match the app's PostGIS-enabled Postgres. The init
-        # script also enables postgis on POSTGRES_DB and template1.
-        image: postgis/postgis:19-3.7-alpine
+        # script also enables postgis on POSTGRES_DB.
+        image: ${{ needs.ci-images.outputs.postgis }}
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
         env:
           POSTGRES_USER: app
           POSTGRES_PASSWORD: "!ChangeMe!"
@@ -264,7 +270,10 @@ jobs:
         password: ${{ secrets.GITHUB_TOKEN }}
     services:
       database:
-        image: postgis/postgis:19-3.7-alpine
+        image: ${{ needs.ci-images.outputs.postgis }}
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
         env:
           POSTGRES_USER: app
           POSTGRES_PASSWORD: "!ChangeMe!"

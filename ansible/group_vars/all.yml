@@ -123,7 +123,7 @@ valhalla_tiles_tar: ""
 valhalla_tiles_seed_force: false
 
 pg_reference_project: "pg-reference"
-pg_reference_image: "postgis/postgis:19-3.7-alpine"
+pg_reference_image: "ghcr.io/vincentchalamon/bike-trip-planner-postgis:19-3.7"
 # Read-only role the app reads PG-reference with (SELECT on osm + tourism),
 # created by shared_infra. Its password is vault_reference_ro_password.
 pg_reference_ro_user: "reference_ro"

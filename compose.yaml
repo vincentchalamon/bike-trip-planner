@@ -498,9 +498,12 @@ services:
     # PostGIS-enabled Postgres. The local-first Tier-1 reference index
     # (POI/accommodations/water/admin/cycle) is imported by the provisioner and
     # read via spatial corridor queries (ST_DWithin), replacing the runtime
-    # Overpass dependency. The Alpine variant keeps the small footprint of the
-    # plain postgres:19-alpine image (same binaries + data layout). ADR-040.
-    image: postgis/postgis:19-3.7-alpine
+    # Overpass dependency. Our own image: postgis/postgis has no arm64
+    # build, which production needs. Pulled from GHCR, or built if missing. ADR-040.
+    image: ghcr.io/vincentchalamon/bike-trip-planner-postgis:19-3.7
+    build:
+      context: ./
+      dockerfile: .docker/postgis/Dockerfile
     restart: unless-stopped
     networks:
       - backend
