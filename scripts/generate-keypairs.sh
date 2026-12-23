@@ -13,7 +13,7 @@
 # directory and even the presence of a passphrase drifting between copies.
 #
 # POSIX sh, no bashisms: some callers run on the GitHub runner, others inside
-# docker.io/esoledad/php, and this should not depend on which of them ships bash.
+# the project's own images, and this should not depend on which of them ships bash.
 #
 # One site is deliberately NOT a caller: .docker/php/docker-entrypoint.sh. Its JWT half is
 # `lexik:jwt:generate-keypair`, not openssl, and this script lives in the repository rather

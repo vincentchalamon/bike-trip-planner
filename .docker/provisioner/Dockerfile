@@ -39,6 +39,8 @@ ADD --checksum=sha256:2f9a863fcf606b8180893334724f6bd5cb1581fbbe168d433432334d25
     --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/download/2.13.4/install-php-extensions /usr/local/bin/
 RUN install-php-extensions xdebug zip
 ENV XDEBUG_MODE=off
+# CI runs in this image as root, where Composer disables plugins by default.
+ENV COMPOSER_ALLOW_SUPERUSER=1
 
 COPY --from=composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e /usr/bin/composer /usr/bin/composer
 

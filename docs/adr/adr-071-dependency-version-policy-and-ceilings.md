@@ -123,9 +123,12 @@ usually stale, not protective.
 - API Platform 5.1 answers a client error raised while running an MCP tool with a tool result
   flagged `isError` (`result.content[0].text`), where 5.0 sent a JSON-RPC error. The messages
   are unchanged and server errors stay generic. See `docs/mcp-tools.md`.
-- `roave/security-advisories` is held at its locked revision in both PHP projects: newer ones
-  conflict with PHP below 8.5.14, and the `esoledad/php` CI image has no build past 8.5.13.
-  Update every other package by name until the CI runs on 8.5.14.
+- The PHP jobs of the CI no longer run in `esoledad/php`, a third-party image that lagged behind
+  PHP security releases. They run in the `dev` targets of our own Dockerfiles, published to
+  `ghcr.io/vincentchalamon/bike-trip-planner-ci` and tagged by the hash of their sources, so a
+  PR changing one is tested with its own build. CI and local stacks now share PHP, extensions
+  and ini. The tools only that image carried are gone: Redocly runs from its official image and
+  `composer audit` replaces `symfony check:security`.
 - `redis` is pinned to 6.4.0 in the PHP image: unpinned, `install-php-extensions` 2.13.4 fails
   to build it (mlocati/docker-php-extension-installer#1414). Lift once that is fixed.
 - The `dev` stage of the provisioner image is back on PHP 8.5: it could not be built on 8.6,
